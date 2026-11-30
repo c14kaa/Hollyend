@@ -98,3 +98,12 @@ WB.sounds({
 WB.verbExtra({
   acheter: { sounds: ["zha-shet", "tew a-shet", "eel a-shet", "noo-za-shuh-to(n)", "voo-za-shuh-tay", "eel-za-shet"], enB: "buy", en3: "buys", endEn: "a T-shirt", endSounds: "a(n) tee-shurt" }
 });
+WB.sounds({
+  "sortir avec mes copains": "sor-teer a-vek may ko-pa(n)", "tu viens aussi ?": "tew vya(n) oh-see", "où vas-tu ?": "oo va-tew",
+  "je suis sorti": "zhuh swee sor-tee", "je suis resté à la maison": "zhuh swee res-tay a la meh-zo(n)", "je suis rentré": "zhuh swee ro(n)-tray",
+  "nous sommes partis": "noo som par-tee", "la patinoire": "la pa-tee-nwar", "le parc d'attractions": "luh park da-trak-syo(n)",
+  "rester": "res-tay", "partir": "par-teer", "arriver": "a-ree-vay"
+});
+WB.verbExtra({
+  venir: { sounds: ["zhuh vya(n)", "tew vya(n)", "eel vya(n)", "noo vuh-no(n)", "voo vuh-nay", "eel vyen"], enB: "come", en3: "comes", endEn: "to the cinema", endSounds: "oh see-nay-ma" }
+});

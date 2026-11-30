@@ -1,21 +1,22 @@
 /* ===== Week config: refreshed each week from the latest homework ===== */
 var WEEK = {
-  label: "Week of 23 Nov 2026",
-  start: "2026-11-23", // day 0 of the learning week
+  label: "Week of 30 Nov 2026",
+  start: "2026-11-30", // day 0 of the learning week
   millie: {
-    focus: ["Mixed numbers to decimals: tenths & hundredths (Week 11 homework)", "Introduction to percentages (CENTURY Maths – Fractions)",
-            "Modal verbs & direct and indirect speech (Week 11 homework)", "Week 11 spellings: words ending in -ment", "Phases of the Moon (science)",
-            "Rounding decimals to the nearest whole number (CENTURY: focus on)"],
-    topics: ["mixedDec","mixedDec","mixedDec","decimals","decimals","percentIntro","percentIntro","fdp","modalGap","modalGap","speech","speech",
-             "moonPhases","moonPhases","fractions","unitConv"]
+    focus: ["Decimals: tenths, hundredths & thousandths (Week 12 homework)", "Rounding decimals to the nearest whole number (CENTURY: focus on)",
+            "Cause and effect conjunctions: as a result, consequently, due to (Week 12 homework)", "Week 12 spellings: words for certainty and possibility",
+            "Phases of the Moon: label all eight (Week 12 science)", "Keep fresh: percentages and mixed numbers"],
+    topics: ["thousandths","thousandths","thousandths","thousandths","mixedDec","decimals","percentIntro","causeEffect","causeEffect","causeEffect",
+             "possibility","possibility","moonPhases","moonPhases","earthMoon","fractions"]
   },
   kristan: {
-    focus: ["French end-of-term writing assessment, Wed 25 Nov: perfect, present & near future, agreement", "Dr Frost win-backs: mean from frequency tables & grouped data",
-            "Probability: sample spaces (products, negatives) & writing P as a fraction", "Metals & their uses (science)",
-            "Children's books: words for reviewing them (English research task)", "Keep fresh: tree diagrams, two-way tables, equations, polygons"],
-    topics: ["freqMean","freqMean","freqMean","grouped","grouped","grouped","sampleProduct","sampleProduct","sampleSpace","probability","probability",
-             "twoWay","treeDiag","relFreq","frGrammar","frGrammar","frGrammar","fr:fa-suis-alle","fr:fa-avons-mange","fr:fa-gentille",
-             "metals","metals","eu:didactic","em:anthropomorphism","eqBoth","pctMult","polyInterior"]
+    focus: ["Polygons: missing angles from the interior angle sum (Dr Frost Y8 Polygons, Q2 slip)", "Science Topic 3 Forces: weight vs mass, resultant forces, Hooke's law, friction",
+            "Dr Frost next: sample space diagrams (249) and the mean from a frequency table (236)", "Probability of NOT happening: 1 − P, as a decimal too (Dr Frost 250)",
+            "Energy resources: fossil fuels and renewables (CENTURY: focus on, 33%)", "French Module 2: going out and the perfect tense with être",
+            "Keep fresh: ratio sharing, grouped data, metals"],
+    topics: ["polyInterior","polyInterior","polyInterior","polyExterior","forceCalc","forceCalc","forceCalc","forces","forces","forces",
+             "sampleProduct","sampleSpace","sampleSpace","freqMean","freqMean","probScale","probScale","grouped",
+             "energyRes","energyRes","frEtre","frEtre","frEtre","ratioShare","ratioShare","metals","eu:compelling","em:ambiguous"]
   }
 };
 /* Kristan's Sunday test: one test each Sunday (Abu Dhabi day) on what he's learnt that week.
@@ -24,12 +25,13 @@ var SUNDAY_TEST = {
   kristan: {
     count: 15, level: 2,
     topics: [
-      { id: "freq", n: 3, hint: "Mean from a frequency table: value × frequency, then ÷ TOTAL frequency (Dr Frost 236, which you missed on 16 Nov)" },
-      { id: "grouped", n: 3, hint: "Estimating the mean from grouped data: use the MIDPOINTS (Dr Frost 312)" },
-      { id: "sample-space", n: 3, hint: "Sample spaces for two events, including products with negatives (Dr Frost 249)" },
-      { id: "prob-basics", n: 2, hint: "Probability is always a fraction out of the total (Dr Frost 248: 11/20, not 11)" },
-      { id: "fr-assess", n: 2, hint: "French: perfect tense with avoir/être, agreement and aller + infinitive (end-of-term assessment)" },
-      { id: "metals", n: 2, hint: "8G Metals and their uses (science)" }
+      { id: "poly-angles", n: 3, hint: "Polygons: interior angle sum (n − 2) × 180°, then subtract the angles you know (Dr Frost 261b: 720 − 598 = 122)" },
+      { id: "forces", n: 3, hint: "Science Topic 3 Forces: weight = mass × 10 N/kg, resultant forces and Hooke's law (F = k × e)" },
+      { id: "sample-space", n: 2, hint: "Sample space diagrams for two events, including products with negatives (Dr Frost 249, next to work on)" },
+      { id: "freq", n: 2, hint: "Mean from a frequency table: Σ(value × frequency) ÷ total frequency (Dr Frost 236, next to work on)" },
+      { id: "prob-basics", n: 2, hint: "P(not A) = 1 − P(A), and give probabilities as fractions or decimals, never just a count (Dr Frost 248 and 250)" },
+      { id: "fr-etre", n: 2, hint: "French: the perfect tense with être (je suis allé(e), sorti(e), resté(e)) and going out with friends" },
+      { id: "energy-res", n: 1, hint: "Energy resources: fossil fuels vs renewables (CENTURY focus)" }
     ]
   }
 };
@@ -795,7 +797,7 @@ var SPELL_W10 = {
   ]
 };
 /* Week 11 (due Mon 23 Nov 2026): words that end in -ment. The suffix -ment turns a verb into a noun; the root word usually stays the same. */
-var SPELLING = {
+var SPELL_W11 = {
   label: "Week 11 spellings: words ending in -ment",
   words: [
     { word: "equipment", partner: null, meaning: "the tools, clothes or machines you need for a job or activity", chunks: "e · quip · ment", tricky: "'qu' after the e, and no e before -ment (not 'equiptment')", hook: "EQUIP + MENT: you equip yourself with equipment. Don't add a t: it's equip, not equipt.",
@@ -818,6 +820,33 @@ var SPELLING = {
       sentences: ["My pencil broke, so I asked for a ___.", "The goalkeeper was hurt, so a ___ came on.", "The shop sent a ___ for the broken toy."], wrongs: ["replacment", "repleacement", "replasement"] },
     { word: "statement", partner: null, meaning: "a sentence that gives information, or something said in public", chunks: "state · ment", tricky: "keep the e: state + ment", hook: "STATE + MENT: you state a statement.",
       sentences: ["A ___ ends with a full stop.", "The head teacher made a ___ about the book fair.", "Turn the question into a ___."], wrongs: ["statment", "stayment", "statemant"] }
+  ]
+};
+
+/* Week 12 (due Mon 30 Nov 2026): words that show how certain or how often (adverbs of possibility and frequency). */
+var SPELLING = {
+  label: "Week 12 spellings: certainty and possibility",
+  words: [
+    { word: "certainly", partner: null, meaning: "without any doubt; for sure", chunks: "cer · tain · ly", tricky: "'cer' (soft c) and 'tain' before -ly", hook: "CERTAIN + LY: you're CERTAIN, so it's certainly.",
+      sentences: ["The rocket will ___ launch at dawn.", "I will ___ be at your party.", "Ooh Ooh is ___ the cheekiest monkey in the house."], wrongs: ["sertainly", "certanly", "certainley"] },
+    { word: "definitely", partner: null, meaning: "with no doubt at all", chunks: "def · i · nite · ly", tricky: "'finite' in the middle: no a anywhere", hook: "DE + FINITE + LY: definitely has FINITE in it, never an a.",
+      sentences: ["Mars is ___ colder than Earth.", "I am ___ bringing my planet model on Wednesday.", "That was ___ the best day ever!"], wrongs: ["definately", "definitly", "defanitely"] },
+    { word: "possibly", partner: null, meaning: "it might happen, but it isn't sure", chunks: "pos · si · bly", tricky: "double s, and -ibly (not -ably)", hook: "POSSIBLE → POSSIBLY: swap the e for a y.",
+      sentences: ["We could ___ see a shooting star tonight.", "It will ___ rain at the weekend.", "Life could ___ exist on another planet."], wrongs: ["posibly", "possably", "possibley"] },
+    { word: "perhaps", partner: null, meaning: "maybe", chunks: "per · haps", tricky: "'haps' like 'happen' with one p", hook: "PER + HAPS: perhaps it will HAPPen.",
+      sentences: ["___ we could go to the beach after school.", "___ the astronauts will find water.", "Where is my pencil? ___ it fell under the desk."], wrongs: ["prehaps", "perhapps", "perhap"] },
+    { word: "probably", partner: null, meaning: "very likely to happen", chunks: "prob · ab · ly", tricky: "three syllables: prob-ab-ly (not 'probly')", hook: "PROBABLE → PROBABLY: say every part, prob-AB-ly.",
+      sentences: ["It will ___ be sunny in Abu Dhabi tomorrow.", "Mum will ___ say yes if we ask nicely.", "The bus is ___ stuck in traffic."], wrongs: ["probly", "probabley", "probebly"] },
+    { word: "often", partner: null, meaning: "many times; frequently", chunks: "of · ten", tricky: "a silent t", hook: "OF + TEN: things that happen often happen OF-TEN.",
+      sentences: ["I ___ read before I go to sleep.", "We ___ play in the park after school.", "How ___ does the Moon go round the Earth?"], wrongs: ["offen", "ofen", "oftan"] },
+    { word: "occasionally", partner: null, meaning: "sometimes, but not often", chunks: "oc · ca · sion · al · ly", tricky: "double c, single s, double l", hook: "Two Cs, one S, two Ls: oCCaSionaLLy.",
+      sentences: ["We ___ have pizza on a Friday.", "It ___ rains in the desert.", "The cat ___ sleeps on my bed."], wrongs: ["ocasionally", "occassionally", "occasionaly"] },
+    { word: "rarely", partner: null, meaning: "not often; hardly ever", chunks: "rare · ly", tricky: "keep the e: rare + ly", hook: "RARE + LY: something RARE happens rarely.",
+      sentences: ["It ___ snows in Abu Dhabi.", "My brother ___ tidies his room.", "We ___ see a full moon on a cloudy night."], wrongs: ["rarly", "rairly", "rarley"] },
+    { word: "always", partner: null, meaning: "every time; at all times", chunks: "al · ways", tricky: "only one l at the start", hook: "AL + WAYS: one l, like 'all ways' squashed together.",
+      sentences: ["I ___ brush my teeth before bed.", "The Sun ___ rises in the east.", "Uuh Uuh ___ wants a banana."], wrongs: ["allways", "alway", "alwayes"] },
+    { word: "frequently", partner: null, meaning: "often; many times", chunks: "fre · quent · ly", tricky: "'qu' and 'ent' before -ly", hook: "FREQUENT + LY: a FREQUENT flyer flies frequently.",
+      sentences: ["Astronauts ___ check their oxygen supply.", "Our teacher ___ reminds us to drink water.", "Buses run ___ in the city centre."], wrongs: ["frequantly", "freqently", "frequentley"] }
   ]
 };
 
@@ -1181,7 +1210,7 @@ function typedNote(attempt, word) {
 
 /* ===== Revision library: every topic covered so far. Topics are only ever ADDED, never removed. ===== */
 var SPELL_ARCHIVE = []; /* past weeks' spelling entries, so old spell:<word> questions keep working */
-SPELL_ARCHIVE = SPELL_ARCHIVE.concat(SPELL_W7.words, SPELL_W8.words, SPELL_W9.words, SPELL_W10.words);
+SPELL_ARCHIVE = SPELL_ARCHIVE.concat(SPELL_W7.words, SPELL_W8.words, SPELL_W9.words, SPELL_W10.words, SPELL_W11.words);
 var REVISION = {
   millie: [
     { id: "factors", title: "Factors & factor pairs", subject: "Maths", covered: "Week 7 homework · 26 Oct", gens: ["factorOf", "countFactors", "factorPair", "commonFactor"] },

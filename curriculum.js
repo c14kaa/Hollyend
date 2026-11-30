@@ -920,7 +920,7 @@ REVISION.kristan = REVISION.kristan.concat([
   { id: "tree-diagrams", title: "Tree diagrams: AND, OR, with & without replacement", subject: "Maths", covered: "Topic 5 · LI2 (maths class flow, 13 Nov)", gens: ["treeDiag"] },
   { id: "two-way", title: "Two-way tables & probability", subject: "Maths", covered: "Topic 5 · LI3 (maths class flow, 13 Nov)", gens: ["twoWay"] },
   { id: "exp-prob", title: "Experimental probability & relative frequency", subject: "Maths", covered: "Topic 5 · LI4 (maths class flow, 13 Nov)", gens: ["relFreq"] },
-  { id: "poly-angles", title: "Polygons: interior & exterior angles", subject: "Maths", covered: "Topic 6 · Polygons, LI2–3 (maths class flow, 13 Nov)", gens: ["polyInterior", "polyExterior"] },
+  { id: "poly-angles", title: "Polygons: interior & exterior angles", subject: "Maths", covered: "Topic 6 · Polygons · Dr Frost Y8 Polygons, 24 Nov", gens: ["polyInterior", "polyExterior", "polyInterior"] },
   { id: "poly-props", title: "Polygons: regular, irregular, symmetry & congruence", subject: "Maths", covered: "Topic 6 · Polygons, LI1 & LI4 (maths class flow, 13 Nov)", gens: ["polyProps"] }
 ]);
 
@@ -1088,7 +1088,7 @@ REVISION.millie = REVISION.millie.concat([
   { id: "mixed-dec", title: "Mixed numbers & decimals: tenths & hundredths", subject: "Maths", covered: "Week 11 homework · 23 Nov", gens: ["mixedDec", "mixedDec", "decimals"] },
   { id: "percentages", title: "Introduction to percentages", subject: "Maths", covered: "CENTURY Maths – Fractions · 20 Nov", gens: ["percentIntro", "fdp"] },
   { id: "modal-speech", title: "Modal verbs & direct and reported speech", subject: "English", covered: "Week 11 homework · 23 Nov", gens: ["modalGap", "speech"] },
-  { id: "moon-phases", title: "Phases of the Moon", subject: "Science", covered: "Class learning · 13 Nov newsletter", gens: ["moonPhases", "earthMoon"] }
+  { id: "moon-phases", title: "Phases of the Moon", subject: "Science", covered: "Week 12 homework · 30 Nov (and class, 13 Nov)", gens: ["moonPhases", "earthMoon"] }
 ]);
 REVISION.kristan = REVISION.kristan.concat([
   { id: "fr-assess", title: "French writing assessment: a day out (perfect, present & near future)", subject: "French", covered: "End-of-term assessment · Wed 25 Nov",
@@ -1098,49 +1098,240 @@ REVISION.kristan = REVISION.kristan.concat([
     gens: ["em:didactic", "eu:anthropomorphism", "em:moral", "eu:repetition", "em:illustration", "eu:whimsical", "em:enchanting", "eu:captivating", "em:inquisitive", "eu:endearing", "em:mischievous", "eu:moreover", "em:admittedly"] }
 ]);
 
+/* ===================== Week of 30 Nov 2026 ===================== */
+/* --- Millie · Maths: tenths, hundredths and thousandths; rounding decimals to the nearest whole (Week 12 homework, CENTURY focus) --- */
+M.thousandths = function (L) {
+  var kind = pick(L === 1 ? ["frac", "digit", "round"] : L === 2 ? ["frac", "frac", "digit", "order", "round"] : ["frac", "order", "order", "round", "back", "digit"]);
+  if (kind === "frac") {
+    var n = pick(L === 1 ? [rnd(101, 999)] : [rnd(1, 9), rnd(11, 99), rnd(101, 999), rnd(101, 999)]); while (n % 10 === 0) n++;
+    var ans = (n / 1000).toFixed(3), nt = {}, w1 = (n / 100).toFixed(n < 10 ? 2 : 2), w2 = "0." + n;
+    if (w1 !== ans) nt[w1] = n + "/1000 is " + n + " THOUSANDTHS: the last digit must land in the 3rd place after the point.";
+    if (w2 !== ans) nt[w2] = "Out of 1000 needs THREE places after the point, so fill the gaps with zeros: " + ans + ".";
+    return q("Thousandths", "Write " + n + "/1000 as a decimal.", ans, [w1, w2, (n / 10).toFixed(1), "0.000" + n].concat(Object.keys(nt)),
+      n + "/1000 means " + n + " thousandths, so it needs three decimal places: " + ans + ".", "",
+      { notes: nt, steps: ["Out of 1000 → three places after the point (tenths, hundredths, thousandths).", "Write " + n + " so its last digit is in the thousandths place, adding zeros in front if needed.", n + "/1000 = " + ans + "."], tip: "Tenths: 1 place. Hundredths: 2 places. Thousandths: 3 places." });
+  }
+  if (kind === "digit") {
+    var w = rnd(0, 9), a = rnd(1, 9), b = rnd(1, 9), c = rnd(1, 9); while (b === a) b = rnd(1, 9); while (c === a || c === b) c = rnd(1, 9);
+    var num = w + "." + a + b + c, pos = pick(["tenths", "hundredths", "thousandths"]), d = { tenths: a, hundredths: b, thousandths: c }[pos], ans2 = d + " " + pos;
+    var opts = ["tenths", "hundredths", "thousandths", "ones"].filter(function (x) { return x !== pos; }).map(function (x) { return d + " " + x; });
+    return q("Thousandths", "What is the value of the digit " + d + " in " + num + "?", ans2, opts,
+      "In " + num + ": " + a + " is in the tenths place, " + b + " in the hundredths and " + c + " in the thousandths. So the " + d + " is worth " + ans2 + ".", "",
+      { steps: ["Label the places after the point: 1st = tenths, 2nd = hundredths, 3rd = thousandths.", "The " + d + " is in the " + pos + " place.", "So it's worth " + ans2 + "."], tip: "After the point: tenths, hundredths, thousandths (t, h, th)." });
+  }
+  if (kind === "order") {
+    var base = rnd(1, 9), set = [], tries = 0;
+    while (set.length < 3 && tries++ < 50) { var v = pick([base + "." + rnd(1, 9), base + "." + rnd(10, 99), base + "." + rnd(100, 999)]); if (!/0$/.test(v) && set.indexOf(v) < 0) set.push(v); }
+    var sorted = set.slice().sort(function (x, y) { return Number(y) - Number(x); }), big = sorted[0], longest = set.slice().sort(function (x, y) { return y.length - x.length; })[0], nt3 = {};
+    if (longest !== big) nt3[longest] = "More digits doesn't mean bigger! Compare the tenths first, then hundredths, then thousandths.";
+    return q("Thousandths", "Which is the largest: " + set.join(", ") + "?", big, set.filter(function (x) { return x !== big; }).concat([String(base)]),
+      "Line them up by the decimal point (add zeros: " + set.map(function (x) { return Number(x).toFixed(3); }).join(", ") + ") and compare from the left. " + big + " is the largest.", "",
+      { notes: nt3, steps: ["Write them all with three decimal places: " + set.map(function (x) { return Number(x).toFixed(3); }).join(", ") + ".", "The ones are the same, so compare the tenths, then hundredths, then thousandths.", "The largest is " + big + "."], tip: "Add zeros so every number has the same number of decimal places, then compare." });
+  }
+  if (kind === "round") {
+    var whole = rnd(1, 30), dp = pick(L === 1 ? [1] : [1, 2, 3]), frac1 = rnd(1, Math.pow(10, dp) - 1); if (frac1 % 10 === 0) frac1++;
+    var val = whole + frac1 / Math.pow(10, dp), str = val.toFixed(dp), tenth = Number(str.split(".")[1][0]), r = tenth >= 5 ? whole + 1 : whole, nt4 = {};
+    nt4[String(tenth >= 5 ? whole : whole + 1)] = "Only look at the TENTHS digit (" + tenth + "): " + (tenth >= 5 ? "5 or more rounds UP." : "4 or less stays the same.");
+    nt4[String(Math.round(val * 10) / 10)] = "That's rounded to one decimal place. The nearest WHOLE number has no decimals.";
+    return q("Rounding decimals", "Round " + str + " to the nearest whole number.", r, [tenth >= 5 ? whole : whole + 1, Math.round(val * 10) / 10, r + 1].filter(function (x) { return x !== r; }),
+      "Look at the tenths digit: " + tenth + ". " + (tenth >= 5 ? "It's 5 or more, so round up to " + r : "It's 4 or less, so round down to " + r) + ".", "",
+      { notes: nt4, steps: ["Find the ones digit: " + whole + ". The two whole numbers either side are " + whole + " and " + (whole + 1) + ".", "Look only at the tenths digit: " + tenth + ".", tenth >= 5 ? "5 or more → round up to " + r + "." : "4 or less → stays at " + r + "."], tip: "Nearest whole number: only the tenths digit decides." });
+  }
+  var n5 = rnd(101, 999); while (n5 % 10 === 0) n5++;
+  var dec = "0." + n5, ans5 = n5 + "/1000", nt5 = {}; nt5[n5 + "/100"] = "Three digits after the point means thousandths, so the bottom number is 1000."; nt5[n5 + "/10"] = "Count the decimal places: three → out of 1000.";
+  return q("Thousandths", "Write " + dec + " as a fraction.", ans5, [n5 + "/100", n5 + "/10", "1/" + n5].concat(Object.keys(nt5)),
+    dec + " has three decimal places, so it is " + n5 + " thousandths = " + ans5 + ".", "", { notes: nt5, steps: ["Count the digits after the point: 3.", "Three places → thousandths → out of 1000.", dec + " = " + ans5 + "."], tip: "1 place → /10, 2 places → /100, 3 places → /1000." });
+};
+
+/* --- Millie · English: cause and effect conjunctions and adverbials (Week 12 homework) --- */
+var CAUSEEFFECT = [
+  ["Which word or phrase shows a CAUSE?\n“The launch was delayed ___ the strong winds.”", "due to", ["consequently", "however", "although"], "‘Due to’ introduces the cause: the strong winds made the launch late.", { consequently: "‘Consequently’ introduces a RESULT, and needs a full clause after it.", however: "‘However’ shows a contrast, not a cause." }],
+  ["Which word shows a RESULT?\n“The astronaut forgot her helmet. ___, she could not go outside.”", "Consequently", ["Because", "Although", "Meanwhile"], "‘Consequently’ means ‘as a result’: it tells us what happened because of the first sentence.", { Because: "‘Because’ gives a reason, and can't start a sentence that follows on like this." }],
+  ["Choose the best conjunction:\n“There is no air on the Moon, ___ astronauts must wear spacesuits.”", "so", ["because", "although", "unless"], "‘So’ joins the cause (no air) to the result (spacesuits).", { because: "That would mean the spacesuits CAUSE there to be no air!" }],
+  ["Choose the best conjunction:\n“The plants died ___ they had no water.”", "because", ["so", "therefore", "hence"], "‘Because’ introduces the reason the plants died.", { so: "‘So’ would mean the plants dying caused there to be no water." }],
+  ["Which is the RESULT in this sentence?\n“As a result of the storm, the rover's solar panels were covered in dust.”", "the rover's solar panels were covered in dust", ["the storm", "as a result", "the rover"], "‘As a result of’ comes before the cause (the storm). The result is what happened: the panels got dusty.", { "the storm": "The storm is the CAUSE." }],
+  ["Which word means the same as ‘therefore’?", "thus", ["but", "although", "until"], "‘Thus’, ‘hence’, ‘therefore’ and ‘consequently’ all mean ‘as a result’.", {}],
+  ["Which sentence uses ‘hence’ correctly?", "The planet is far from the Sun; hence, it is freezing.", ["Hence the planet is far, it is freezing.", "The planet is freezing hence.", "It is freezing, hence because it is far."], "‘Hence’ introduces the result: being far from the Sun makes it freezing.", {}],
+  ["Choose the best phrase:\n“___ the lack of gravity, the water floated out of the cup.”", "On account of", ["As a consequence", "Therefore", "So"], "‘On account of’ means ‘because of’ and goes before a noun (the lack of gravity).", { Therefore: "‘Therefore’ introduces a result, not a cause." }],
+  ["Which word introduces a CAUSE?\n“___ it was too dark, we switched on the torch.”", "As", ["Thus", "Consequently", "Hence"], "Here ‘as’ means ‘because’: it gives the reason we switched on the torch.", {}],
+  ["What punctuation usually follows ‘Consequently’ at the start of a sentence?", "a comma", ["a full stop", "a question mark", "nothing"], "Adverbials like ‘Consequently,’ ‘As a result,’ and ‘For that reason,’ are followed by a comma.", {}],
+  ["Which sentence is about CAUSE and EFFECT?", "The ice melted because the Sun came out.", ["The ice was cold and shiny.", "I like ice in my drink.", "There is ice on the pond and on the path."], "It tells us why something happened (the Sun came out) and what happened (the ice melted).", {}],
+  ["Choose the best ending:\n“The crew had run out of food. For that reason, …”", "they returned to Earth early.", ["they had lots to eat.", "because they were hungry.", "the food was tasty."], "‘For that reason’ introduces a sensible result of running out of food.", {}],
+  ["Which conjunction does NOT show cause or effect?", "although", ["because", "so", "since"], "‘Although’ shows a contrast. ‘Because’, ‘so’ and ‘since’ link causes and effects.", {}]
+];
+M.causeEffect = function () { return bqs("Cause & effect", CAUSEEFFECT, "CAUSE words: because, as, since, due to, on account of. RESULT words: so, therefore, consequently, hence, thus, as a result.", "Find the two parts: what happened FIRST (the cause) and what it LED TO (the effect). Then pick the word that links them the right way round."); };
+
+/* --- Millie · English: adverbs of possibility and frequency (Week 12 spellings, CENTURY stretch) --- */
+var POSSIBILITY = [
+  ["Which adverb shows the speaker is MOST sure?", "definitely", ["perhaps", "possibly", "maybe"], "‘Definitely’ means there's no doubt. ‘Perhaps’, ‘possibly’ and ‘maybe’ all show uncertainty.", {}],
+  ["Which adverb shows the speaker is LEAST sure?", "possibly", ["certainly", "definitely", "surely"], "‘Possibly’ means it might happen but it's far from certain.", {}],
+  ["Put in order from least to most likely:", "possibly, probably, definitely", ["definitely, probably, possibly", "probably, possibly, definitely", "possibly, definitely, probably"], "Possibly (might) → probably (likely) → definitely (certain).", {}],
+  ["Which adverb shows how OFTEN?\n“I ___ visit my grandma.”", "frequently", ["probably", "certainly", "perhaps"], "‘Frequently’ tells us how often. ‘Probably’, ‘certainly’ and ‘perhaps’ tell us how sure we are.", {}],
+  ["Which word means ‘hardly ever’?", "rarely", ["always", "often", "frequently"], "‘Rarely’ means not often at all.", {}],
+  ["Which word means the same as ‘perhaps’?", "maybe", ["always", "certainly", "never"], "‘Perhaps’ and ‘maybe’ both show something might happen.", {}],
+  ["Put in order from least often to most often:", "never, rarely, occasionally, often, always", ["always, often, occasionally, rarely, never", "rarely, never, often, occasionally, always", "never, occasionally, rarely, always, often"], "Never → rarely → occasionally → often → always.", {}],
+  ["Which sentence shows the speaker is sure?", "The Sun will certainly rise tomorrow.", ["The Sun will perhaps rise tomorrow.", "The Sun might possibly rise tomorrow.", "Maybe the Sun will rise tomorrow."], "‘Certainly’ shows no doubt, which fits the Sun rising.", {}],
+  ["What does an adverb of possibility tell us?", "how sure we are that something will happen", ["where something happens", "what something looks like", "who did something"], "Adverbs like perhaps, probably and certainly show how likely something is.", {}],
+  ["Choose the best adverb:\n“It's cloudy and dark, so it will ___ rain.”", "probably", ["rarely", "never", "occasionally"], "Clouds make rain likely, so ‘probably’ fits best.", { rarely: "‘Rarely’ means not often, which doesn't fit a single rainy afternoon." }],
+  ["Which adverb could replace ‘sometimes’?", "occasionally", ["always", "definitely", "never"], "‘Occasionally’ means now and then, the same as ‘sometimes’.", {}],
+  ["Which modal verb and adverb pair shows something is CERTAIN?", "will definitely", ["might possibly", "could perhaps", "may probably"], "‘Will’ and ‘definitely’ both show certainty.", {}]
+];
+M.possibility = function () { return bqs("Adverbs of possibility", POSSIBILITY, "How sure? possibly → probably → certainly/definitely. How often? never → rarely → occasionally → often → always.", "Decide whether the sentence is about HOW SURE (possibility) or HOW OFTEN (frequency), then choose the adverb that matches."); };
+
+/* --- Kristan · Science Topic 3 Forces: calculations (weight, resultant forces, Hooke's law) --- */
+K.forceCalc = function (L) {
+  var kind = pick(L === 1 ? ["weight", "resultant"] : L === 2 ? ["weight", "mass", "resultant", "hooke"] : ["mass", "resultant", "hooke", "hookeK", "moon"]);
+  if (kind === "weight" || kind === "moon") {
+    var m = pick([2, 3, 4, 5, 6, 8, 12, 15, 25, 40, 45, 50, 60]), g = kind === "moon" ? 1.6 : 10, W = round2(m * g), nt = {};
+    nt[m + " N"] = "That's the MASS number. Weight = mass × gravitational field strength (" + g + " N/kg).";
+    nt[round2(m / g) + " N"] = "Multiply, don't divide: W = m × g.";
+    nt[W + " kg"] = "Weight is a force, so it's measured in newtons (N), not kg.";
+    var where = kind === "moon" ? "on the Moon (g = 1.6 N/kg)" : "on Earth (g = 10 N/kg)";
+    return q("Forces: weight", "An object has a mass of " + m + " kg. What is its weight " + where + "?", W + " N", Object.keys(nt).concat([round2(W * 2) + " N"]),
+      "W = m × g = " + m + " × " + g + " = " + W + " N.", "", { notes: nt, steps: ["Weight = mass × gravitational field strength: W = m × g.", "W = " + m + " kg × " + g + " N/kg.", "W = " + W + " N."], tip: "Mass (kg) stays the same everywhere; weight (N) changes with gravity." });
+  }
+  if (kind === "mass") {
+    var W2 = pick([20, 50, 80, 120, 250, 400, 600, 750]), m2 = W2 / 10, n2 = {};
+    n2[W2 * 10 + " kg"] = "Divide by g to find mass: m = W ÷ g."; n2[W2 + " kg"] = "The weight and mass aren't the same number on Earth: m = W ÷ 10.";
+    return q("Forces: weight", "An object weighs " + W2 + " N on Earth (g = 10 N/kg). What is its mass?", m2 + " kg", [W2 * 10 + " kg", W2 + " kg", m2 + " N"],
+      "m = W ÷ g = " + W2 + " ÷ 10 = " + m2 + " kg.", "", { notes: n2, steps: ["Rearrange W = m × g to m = W ÷ g.", "m = " + W2 + " ÷ 10 = " + m2 + " kg."], tip: "W = m × g, so m = W ÷ g." });
+  }
+  if (kind === "resultant") {
+    var a = rnd(4, 30) * 5, b = rnd(1, 30) * 5; while (b === a) b = rnd(1, 30) * 5;
+    var big = Math.max(a, b), small = Math.min(a, b), R = big - small, dir = a > b ? "right" : "left", n3 = {};
+    n3[(a + b) + " N to the " + dir] = "The forces act in OPPOSITE directions, so subtract them: " + big + " − " + small + ".";
+    n3[R + " N to the " + (dir === "right" ? "left" : "right")] = "The resultant points the same way as the BIGGER force (" + big + " N).";
+    return q("Forces: resultant force", "A trolley is pushed with " + a + " N to the right. Friction acts with " + b + " N to the left. What is the resultant force?", R + " N to the " + dir,
+      [(a + b) + " N to the " + dir, R + " N to the " + (dir === "right" ? "left" : "right"), "0 N"].concat(R === 0 ? [] : []),
+      "Opposite directions: subtract. " + big + " − " + small + " = " + R + " N, in the direction of the bigger force (" + dir + ").", "",
+      { notes: n3, steps: ["Forces in opposite directions: subtract the smaller from the bigger.", big + " N − " + small + " N = " + R + " N.", "The resultant acts in the direction of the bigger force: to the " + dir + "."], tip: "Same direction: add. Opposite directions: subtract, and the bigger force wins." });
+  }
+  if (kind === "hooke") {
+    var k = pick([10, 20, 25, 40, 50, 80, 100]), e = pick([0.02, 0.05, 0.1, 0.2, 0.25, 0.3, 0.4]), F = round2(k * e), n4 = {};
+    n4[round2(k / e) + " N"] = "Multiply, don't divide: F = k × e."; n4[round2(k * e * 100) + " N"] = "Use the extension in METRES (" + e + " m), not centimetres.";
+    return q("Forces: Hooke's law", "A spring has a spring constant of " + k + " N/m. It is stretched by " + e + " m. What force is applied? (F = k × e)", F + " N", [round2(k / e) + " N", round2(k * e * 100) + " N", round2(k + e) + " N"],
+      "F = k × e = " + k + " × " + e + " = " + F + " N.", "", { notes: n4, steps: ["Hooke's law: force = spring constant × extension (F = k × e).", "F = " + k + " N/m × " + e + " m.", "F = " + F + " N."], tip: "Hooke's law: F = k × e, with e in metres. It only works up to the limit of proportionality." });
+  }
+  var F2 = pick([2, 4, 5, 6, 8, 10, 12]), e2 = pick([0.02, 0.04, 0.05, 0.1, 0.2]), k2 = round2(F2 / e2), n5 = {};
+  n5[round2(F2 * e2) + " N/m"] = "k = F ÷ e, not F × e."; n5[round2(e2 / F2) + " N/m"] = "Other way up: k = F ÷ e.";
+  return q("Forces: Hooke's law", "A force of " + F2 + " N stretches a spring by " + e2 + " m. What is the spring constant?", k2 + " N/m", [round2(F2 * e2) + " N/m", round2(e2 / F2) + " N/m", round2(F2 / e2 / 10) + " N/m"],
+    "k = F ÷ e = " + F2 + " ÷ " + e2 + " = " + k2 + " N/m.", "", { notes: n5, steps: ["Rearrange F = k × e to k = F ÷ e.", "k = " + F2 + " ÷ " + e2 + " = " + k2 + " N/m."], tip: "Spring constant k = F ÷ e (N/m). A stiffer spring has a bigger k." });
+};
+
+/* --- Kristan · Science Topic 3 Forces: ideas and vocabulary --- */
+var KFORCES = [
+  ["What is the unit of force?", "newton (N)", ["kilogram (kg)", "joule (J)", "metre (m)"], "Forces are measured in newtons, using a newton meter (force meter).", { "kilogram (kg)": "Kilograms measure MASS, not force." }],
+  ["Which of these is a NON-contact force?", "gravity", ["friction", "air resistance", "tension"], "Gravity, magnetism and electrostatic forces act at a distance. Friction, air resistance and tension need contact.", {}],
+  ["What is the difference between mass and weight?", "Mass is the amount of matter (kg); weight is the pull of gravity on it (N).", ["They are the same thing.", "Weight is in kg and mass is in N.", "Mass changes on the Moon but weight doesn't."], "Mass stays the same everywhere. Weight depends on the gravitational field strength.", { "Mass changes on the Moon but weight doesn't.": "It's the other way round: weight changes, mass doesn't." }],
+  ["An astronaut flies from Earth to the Moon. What happens?", "Her weight decreases but her mass stays the same.", ["Her mass decreases but her weight stays the same.", "Both decrease.", "Both stay the same."], "The Moon's gravity is weaker (1.6 N/kg vs 10 N/kg), so weight drops; the amount of matter (mass) doesn't change.", {}],
+  ["If the forces on an object are balanced, the object…", "stays still or keeps moving at a steady speed", ["always speeds up", "always slows down", "must be stationary"], "Balanced forces mean the resultant is zero: no change in motion.", { "must be stationary": "It could also be moving at a constant speed in a straight line." }],
+  ["What does the length of an arrow show in a force diagram?", "how big the force is", ["how fast the object moves", "the object's mass", "how long the force lasts"], "Arrows show size (length) and direction of each force.", {}],
+  ["What does Hooke's law say?", "The extension of a spring is proportional to the force, up to the limit of proportionality.", ["The extension is always the same whatever the force.", "Springs get shorter when you pull them.", "Force and extension are unrelated."], "Double the force → double the extension, until the spring passes its limit of proportionality.", {}],
+  ["What happens to a spring stretched beyond its elastic limit?", "It does not return to its original length.", ["It snaps back perfectly.", "It gets shorter than before.", "Its spring constant doubles."], "Past the elastic limit, the spring is permanently deformed.", {}],
+  ["Which change would REDUCE friction?", "adding oil or lubricant", ["using rougher surfaces", "pressing the surfaces together harder", "adding grip tape"], "Lubricants let surfaces slide past each other more easily.", {}],
+  ["Why do football boots have studs?", "to increase friction (grip) with the pitch", ["to reduce friction", "to make the boots lighter", "to increase air resistance"], "Studs dig into the grass, increasing friction so you don't slip when you turn.", {}],
+  ["A skydiver falls at a steady (terminal) speed. Which is true?", "Weight equals air resistance.", ["Weight is greater than air resistance.", "Air resistance is greater than weight.", "There are no forces on her."], "Steady speed means balanced forces: weight down = air resistance up.", {}],
+  ["Which instrument measures force?", "a newton meter", ["a thermometer", "a measuring cylinder", "a top-pan balance"], "A newton meter (force meter) has a spring inside that stretches with the force.", { "a top-pan balance": "A balance measures mass." }],
+  ["The resultant force on a moving car is zero. What happens to its speed?", "It stays the same.", ["It increases.", "It decreases.", "It becomes zero."], "No resultant force means no change in motion: constant speed.", {}],
+  ["Which force always acts against the direction of motion?", "friction", ["gravity", "magnetism", "upthrust"], "Friction (and air resistance) oppose motion.", {}]
+];
+K.forces = function () { return bqs("Forces", KFORCES, "Contact vs non-contact. Mass (kg) vs weight (N). Balanced = no change in motion. Hooke: F = k × e.", "Pin down which idea the question is testing: types of force, mass vs weight, balanced vs unbalanced, or springs. Then apply that rule."); };
+
+/* --- Kristan · Science: energy resources (CENTURY focus: fossil fuels 33%, wind, solar, wave, biomass) --- */
+var KENERGY = [
+  ["Which energy resource is NON-renewable?", "coal", ["wind", "solar", "biomass"], "Coal, oil and gas (fossil fuels) took millions of years to form and will run out.", { biomass: "Biomass is renewable: you can grow more plants." }],
+  ["How were fossil fuels formed?", "from the remains of plants and animals buried and compressed over millions of years", ["from volcanic lava cooling quickly", "from sea water evaporating", "from rocks melting in the Sun"], "Dead organisms were buried, then heat and pressure over millions of years turned them into coal, oil and gas.", {}],
+  ["Burning fossil fuels releases which gas that adds to climate change?", "carbon dioxide", ["oxygen", "nitrogen", "helium"], "Burning fuels releases CO₂, a greenhouse gas.", {}],
+  ["What is ONE advantage of fossil-fuel power stations?", "They provide reliable power whenever needed.", ["They never run out.", "They release no pollution.", "They are free to run."], "They can be switched on any time, unlike wind or solar.", {}],
+  ["What is a disadvantage of wind turbines?", "They don't generate electricity when there's no wind.", ["They release carbon dioxide.", "They use up fuel.", "They will run out."], "Wind is renewable and clean but unreliable.", {}],
+  ["What does a solar cell do?", "transfers light energy into electrical energy", ["burns sunlight as fuel", "turns heat into wind", "stores coal"], "Solar (photovoltaic) cells transfer energy from light into an electric current.", {}],
+  ["Why is biomass described as 'carbon neutral'?", "The plants take in as much CO₂ while growing as is released when burned.", ["It releases no gases at all.", "It is made of carbon-free material.", "It is burned underground."], "The CO₂ released was recently absorbed by the growing plants.", {}],
+  ["Wave power uses energy from…", "the movement of the sea's surface", ["the heat of the sea floor", "the salt in sea water", "tides caused by the Sun only"], "Floating generators move up and down with the waves.", {}],
+  ["Which resource would suit a sunny desert country like the UAE best?", "solar", ["wave", "hydroelectric", "geothermal from hot springs"], "Lots of strong sunshine all year makes solar a great choice.", {}],
+  ["Which is a renewable energy resource?", "geothermal", ["natural gas", "oil", "coal"], "Geothermal uses heat from inside the Earth, which won't run out.", {}],
+  ["What do almost all power stations use to turn a generator?", "a turbine", ["a battery", "a solar cell", "a thermometer"], "Steam, wind or water spins a turbine, which turns the generator.", {}],
+  ["Why can't we just make more fossil fuels when they run out?", "They take millions of years to form.", ["They are made in factories.", "They are too heavy.", "They only form in space."], "That's what non-renewable means: they can't be replaced in a human lifetime.", {}]
+];
+K.energyRes = function () { return bqs("Energy resources", KENERGY, "Non-renewable: coal, oil, gas, nuclear. Renewable: wind, solar, wave, tidal, hydro, geothermal, biomass.", "Ask: will it run out (non-renewable) or be replaced naturally (renewable)? Then think reliability vs pollution."); };
+
+/* --- Kristan · French Module 2: going out, perfect tense with être (class, Nov 2026) --- */
+var FRETRE = [
+  ["Which verb uses ÊTRE in the perfect tense?", "aller (to go)", ["manger (to eat)", "jouer (to play)", "regarder (to watch)"], "Verbs of movement like aller, venir, sortir, partir, arriver, rester and rentrer use être.", {}],
+  ["Complete: “Samedi dernier, je ___ allé au cinéma.”", "suis", ["ai", "es", "est"], "Aller takes être: je SUIS allé.", { ai: "J'ai is for avoir verbs like j'ai mangé." }],
+  ["A girl writes: “Je suis ___ en ville.” (sortir)", "sortie", ["sorti", "sortis", "sorties"], "With être the past participle agrees: a girl adds -e → sortie.", { sorti: "That's the boy's form. A girl adds an -e." }],
+  ["Complete: “Mes copains sont ___ à la plage.” (aller, boys)", "allés", ["allé", "allée", "allées"], "Plural (boys or mixed group) adds -s: allés.", {}],
+  ["What does “Tu viens aussi ?” mean?", "Are you coming too?", ["Did you come too?", "Are you going home?", "Do you want some too?"], "Venir = to come; tu viens = you come/are coming; aussi = too.", {}],
+  ["What does “Où vas-tu samedi ?” mean?", "Where are you going on Saturday?", ["Where were you on Saturday?", "Who is going on Saturday?", "When are you going?"], "Où = where, vas-tu = are you going (aller).", {}],
+  ["Complete: “Nous ___ restés à la maison.”", "sommes", ["avons", "sont", "êtes"], "Rester takes être: nous SOMMES restés.", {}],
+  ["Which sentence is correct?", "Elle est arrivée à huit heures.", ["Elle a arrivé à huit heures.", "Elle est arrivé à huit heures.", "Elle a arrivée à huit heures."], "Arriver takes être, and with elle the participle adds -e: arrivée.", {}],
+  ["Complete: “Hier soir, je ___ rentré tard.”", "suis", ["ai", "vais", "avais"], "Rentrer (to go home) takes être: je suis rentré.", {}],
+  ["Translate: “I posted a photo on Instagram.”", "J'ai posté une photo sur Instagram.", ["Je suis posté une photo sur Instagram.", "Je poste une photo sur Instagram.", "Je vais poster une photo sur Instagram."], "Poster takes avoir: j'ai posté. ‘Je poste’ is present; ‘je vais poster’ is near future.", {}],
+  ["Which time phrase tells you to use the perfect tense?", "samedi dernier", ["demain", "d'habitude", "le week-end prochain"], "Samedi dernier = last Saturday, so it's in the past.", { demain: "Demain = tomorrow: future." }],
+  ["Translate: “We went out with our friends.”", "Nous sommes sortis avec nos copains.", ["Nous avons sorti avec nos copains.", "Nous sortons avec nos copains.", "Nous allons sortir avec nos copains."], "Sortir takes être, and nous (plural) adds -s: sortis.", {}],
+  ["Complete: “Ils ___ partis à dix heures.”", "sont", ["ont", "est", "vont"], "Partir takes être: ils SONT partis.", {}],
+  ["What does “Je suis resté chez moi” mean?", "I stayed at home.", ["I rested in bed.", "I went home.", "I am staying with friends."], "Rester = to stay (not to rest!); chez moi = at my house.", { "I rested in bed.": "False friend: rester means to stay." }]
+];
+K.frEtre = function () { return bqs("French: perfect tense with être", FRETRE, "Être verbs (movement): aller, venir, arriver, partir, sortir, entrer, rentrer, rester, monter, descendre, tomber, naître, mourir. Add -e for a girl, -s for plural.", "Check the time phrase (past?), then the verb: is it a movement verb that takes être? If so, make the participle agree with the subject."); };
+
+/* Revision topics for the week of 30 Nov. */
+REVISION.millie = REVISION.millie.concat([
+  { id: "spell-w12", title: "Week 12 spellings: certainty and possibility", subject: "Spelling", covered: "Week 12 homework · 30 Nov",
+    gens: ["spell:certainly", "spell:definitely", "spell:possibly", "spell:perhaps", "spell:probably", "spell:often", "spell:occasionally", "spell:rarely", "spell:always", "spell:frequently", "possibility"] },
+  { id: "thousandths", title: "Decimals: thousandths, ordering & rounding to a whole", subject: "Maths", covered: "Week 12 homework · 30 Nov (and CENTURY focus on rounding)", gens: ["thousandths", "thousandths", "thousandths", "mixedDec", "decimals"] },
+  { id: "cause-effect", title: "Cause and effect conjunctions", subject: "English", covered: "Week 12 homework · 30 Nov", gens: ["causeEffect"] }
+]);
+REVISION.kristan = REVISION.kristan.concat([
+  { id: "forces", title: "Forces: weight, resultant forces, Hooke's law & friction", subject: "Science", covered: "Science Topic 3 Forces · class, Nov 2026", gens: ["forceCalc", "forceCalc", "forces", "forces"] },
+  { id: "energy-res", title: "Energy resources: fossil fuels & renewables", subject: "Science", covered: "CENTURY focus · Nov 2026", gens: ["energyRes"] },
+  { id: "fr-etre", title: "French: going out & the perfect tense with être", subject: "French", covered: "French Module 2 · class, Nov 2026", gens: ["frEtre", "frEtre", "fq:conj:venir"] }
+]);
+
 /* ===================== The curriculum map =====================
    status: "done" (taught already), "now" (in class this week), "next" (coming up soon), "later" (later this year).
    The school run updates `week`, `focus` and each unit's status from Toddle class posts and homework. */
 var CURRICULUM = {
   millie: {
-    year: "Year 5", updated: "2026-11-23", week: "Term 1 · Week 12 (from 23 Nov)",
-    focus: "Tenths and hundredths (mixed numbers to decimals) and the start of percentages in maths, modal verbs and direct and reported speech in English, phases of the Moon in science, and Life & Culture for the Solaris Seven planets.",
+    year: "Year 5", updated: "2026-11-30", week: "Term 1 · Week 13 (from 30 Nov)",
+    focus: "Thousandths and rounding decimals in maths, cause and effect conjunctions and newspaper reports in English, the phases of the Moon in science, and Solaris Seven planet models for the Space Expo (Wed 9 Dec).",
     units: [
       { subject: "Maths", title: "Place value to 1,000,000", term: 1, status: "done", topics: ["place-value", "rounding", "negatives", "roman"] },
       { subject: "Maths", title: "Addition & subtraction", term: 1, status: "done", topics: ["mental-add", "column"] },
       { subject: "Maths", title: "Multiples, factors & primes", term: 1, status: "done", topics: ["factors", "multiples", "primes"] },
       { subject: "Maths", title: "Multiplication & division", term: 1, status: "done", topics: ["sq-cube", "x10", "written-mult", "short-div", "tables"] },
-      { subject: "Maths", title: "Decimals & percentages", term: 1, status: "now", why: "Week 11 homework: 21 mixed numbers to decimals; CENTURY Maths – Fractions starts percentages.", topics: ["mixed-dec", "percentages", "fdp", "decimals"] },
+      { subject: "Maths", title: "Decimals & percentages", term: 1, status: "now", why: "Week 12 homework: tenths, hundredths and thousandths; CENTURY focus on rounding decimals to the nearest whole.", topics: ["thousandths", "mixed-dec", "percentages", "fdp", "decimals"] },
       { subject: "Maths", title: "Measurement: time & length", term: 1, status: "done", why: "Week 10 homework: two sheets converting km, m, cm and mm.", topics: ["measures", "time-24h", "time"] },
       { subject: "Maths", title: "Fractions", term: 2, status: "next", why: "CENTURY Week 10 extras: equivalent fractions, improper fractions and mixed numbers.", topics: ["fractions"] },
       { subject: "Maths", title: "Shape: angles & polygons", term: 2, status: "later", topics: ["angles"] },
       { subject: "Maths", title: "Perimeter, area & volume", term: 3, status: "later", topics: ["perim-area"] },
-      { subject: "English", title: "Curiosity: The Story of a Mars Rover (class book) & grammar", term: 1, status: "now", why: "Week 11 homework: modal verb gap-fill and direct and reported speech; spellings are -ment words.", topics: ["modal-speech", "spell-w11", "grammar5", "spell-w10", "figurative"] },
+      { subject: "English", title: "Newspaper reports: a planet landing (cause & effect)", term: 1, status: "now", why: "Week 12 homework: cause and effect sentences about life as an astronaut; class is planning newspaper reports. Spellings: certainty and possibility words.", topics: ["cause-effect", "spell-w12", "modal-speech"] },
+      { subject: "English", title: "Curiosity: The Story of a Mars Rover (class book) & grammar", term: 1, status: "done", why: "Weeks 10–11: modal verbs, direct and reported speech, -ment spellings.", topics: ["spell-w11", "grammar5", "spell-w10", "figurative"] },
       { subject: "English", title: "Sentences: fronted adverbials, clauses & phrases", term: 1, status: "done", topics: ["grammar"] },
       { subject: "Science", title: "Properties & changes of materials", term: 1, status: "done", topics: ["materials", "states", "mixtures", "changes"] },
-      { subject: "Science", title: "Earth & Space", term: 1, status: "now", why: "Class learnt the phases of the Moon (Oreo activity); theme groups now plan Life & Culture for their planet.", topics: ["moon-phases", "earth-moon", "space"] },
+      { subject: "Science", title: "Earth & Space", term: 1, status: "now", why: "Week 12 science: label all eight phases of the Moon; Earth's rotation, tilt and seasons in class; planet models for the Expo.", topics: ["moon-phases", "earth-moon", "space"] },
       { subject: "Science", title: "Forces", term: 2, status: "later", topics: ["forces"] },
       { subject: "Science", title: "Living things & life cycles", term: 3, status: "later", topics: ["life-cycles"] }
     ]
   },
   kristan: {
-    year: "Year 8", updated: "2026-11-23", week: "Term 1 · Week 13 (from 23 Nov)",
-    focus: "French end-of-term writing assessment on Wed 25 Nov, averages and probability revision in maths (Dr Frost), Metals in science, and children's book research in English.",
+    year: "Year 8", updated: "2026-11-30", week: "Term 1 · Week 14 (from 30 Nov)",
+    focus: "Angles in polygons in maths (Dr Frost Y8 Polygons), Topic 3 Forces in science, the Year 2 children's book visit in English, and going out with the perfect tense with être in French.",
     units: [
       { subject: "Maths", title: "Topic 1 · Linear equations (incl. algebraic fractions with x²)", term: 1, status: "done", topics: ["eq-both", "alg-frac", "equations", "algebra"] },
       { subject: "Maths", title: "Topic 2 · Calculators", term: 1, status: "done", topics: ["calc"] },
       { subject: "Maths", title: "Topic 3 · Percentages", term: 1, status: "done", topics: ["percent"] },
-      { subject: "Maths", title: "Topic 4 · Statistics & averages", term: 1, status: "now", why: "Dr Frost revision (16 Nov): he missed the mean from a frequency table and the estimated mean from grouped data.", topics: ["freq", "grouped", "averages"] },
-      { subject: "Maths", title: "Topic 5 · Probability", term: 1, status: "now", why: "Dr Frost 'Averages and Probability Revision' (16 Nov): sample spaces of products still to finish; maths class flow has tree diagrams, two-way tables and experimental probability.", topics: ["prob-basics", "sample-space", "tree-diagrams", "two-way", "exp-prob", "probability"] },
-      { subject: "Maths", title: "Topic 6 · Polygons", term: 1, status: "next", why: "Now posted in the maths class flow: interior and exterior angles, regular polygons and congruence.", topics: ["poly-angles", "poly-props", "angles"] },
+      { subject: "Maths", title: "Topic 4 · Statistics & averages", term: 1, status: "done", why: "Dr Frost revision finished (76%); Dr Frost still suggests 236, the mean from a frequency table, to work on next.", topics: ["freq", "grouped", "averages"] },
+      { subject: "Maths", title: "Topic 5 · Probability", term: 1, status: "now", why: "Dr Frost suggests 249 sample space diagrams next; in the revision he missed 249d (product −9 or higher) and 250a (P(not) as 0.7).", topics: ["prob-basics", "sample-space", "tree-diagrams", "two-way", "exp-prob", "probability"] },
+      { subject: "Maths", title: "Topic 6 · Polygons", term: 1, status: "now", why: "Dr Frost Y8 Polygons (set 24 Nov): 89%, only slip was a missing angle in a hexagon (y = 122, he put 182).", topics: ["poly-angles", "poly-props", "angles"] },
       { subject: "Maths", title: "Algebraic manipulation", term: 2, status: "later", topics: ["expand-factor", "algebra"] },
       { subject: "Maths", title: "Earlier work: ratio, sequences, indices, angles", term: 0, status: "done", topics: ["ratio", "sequences", "indices", "angles", "rounding"] },
-      { subject: "English", title: "Children's books: research and review", term: 1, status: "now", why: "English homework due 25 Nov: research two more children's books for the inquiry grid.", topics: ["eng-children", "en-analysing-texts"] },
+      { subject: "English", title: "Children's books: research and review", term: 1, status: "now", why: "Year 2 questionnaire and visit (30 Nov) after researching children's books for the inquiry grid.", topics: ["eng-children", "en-analysing-texts"] },
       { subject: "English", title: "Ballads and Nabati poetry (PEAL responses)", term: 1, status: "done", why: "Ballads unit and a model PEAL response in the English class flow; Nabati presentation earned a merit on 9 Nov.", topics: ["poetry", "eng-words"] },
       { subject: "English", title: "Gothic fiction", term: 1, status: "next", why: "The first unit in the Year 8 English overview, after the poetry assessment.", topics: ["gothic", "en-description"] },
       { subject: "English", title: "Shakespeare: The Tempest", term: 2, status: "later", topics: ["tempest", "en-analysing-texts", "en-character"] },
       { subject: "Science", title: "Animal reproduction (cells, organs, fertilisation, pregnancy)", term: 1, status: "done", topics: ["science"] },
-      { subject: "Science", title: "8G Metals & their uses", term: 1, status: "now", why: "Science class flow: Topic 2, Metals and their uses.", topics: ["metals"] },
+      { subject: "Science", title: "Topic 3 · Forces", term: 1, status: "now", why: "Science class flow: identifying forces, force diagrams, resultant forces, weight vs mass, Hooke's law and friction.", topics: ["forces"] },
+      { subject: "Science", title: "8G Metals & their uses", term: 1, status: "done", why: "Science Topic 2, finished before Forces.", topics: ["metals"] },
+      { subject: "Science", title: "Energy resources (CENTURY focus)", term: 0, status: "next", why: "CENTURY 'Focus on': Energy Resources: Fossil Fuels, last score 33%; wind and solar power also flagged.", topics: ["energy-res"] },
       { subject: "Science", title: "8I Fluids", term: 1, status: "later", topics: ["fluids"] },
       { subject: "Science", title: "7F Acids & alkalis", term: 2, status: "later", topics: ["acids"] },
       { subject: "Science", title: "KS3 basics: energy, cells & particles", term: 0, status: "done", topics: ["science"] },
@@ -1148,7 +1339,8 @@ var CURRICULUM = {
       { subject: "French", title: "Where I live", term: 1, status: "done", topics: ["fr-home", "fr-town"] },
       { subject: "French", title: "Free time, social media & aller + infinitive", term: 1, status: "done", topics: ["fr-insta", "fr-futur", "fr-tech-social-media", "fr-free-time"] },
       { subject: "French", title: "What I did at the weekend: the perfect tense & time phrases", term: 1, status: "done", why: "Vocab quiz on Mon 16 Nov: j'ai dansé, je suis allé(e), c'était…, hier, demain.", topics: ["fr-weekend"] },
-      { subject: "French", title: "End-of-term writing assessment: a day out in three tenses", term: 1, status: "now", why: "Assessment Wed 25 Nov: a 60–75 word email using manger, hier, centre commercial and copain, plus a grammar task.", topics: ["fr-assess", "fr-weekend", "fr-futur"] },
+      { subject: "French", title: "Module 2 · Social life: going out & the perfect tense with être", term: 1, status: "now", why: "Class: social media, where are you going, tu viens aussi ?, last Saturday, perfect tense with être.", topics: ["fr-etre", "fr-weekend", "fr-tech-social-media"] },
+      { subject: "French", title: "End-of-term writing assessment: a day out in three tenses", term: 1, status: "done", why: "Assessment Wed 25 Nov: a 60–75 word email using manger, hier, centre commercial and copain, plus a grammar task.", topics: ["fr-assess", "fr-weekend", "fr-futur"] },
       { subject: "French", title: "TV and films", term: 2, status: "next", topics: ["fr-verbs-present"] },
       { subject: "French", title: "Clothes", term: 2, status: "later", topics: ["fr-clothes"] }
     ]

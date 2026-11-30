@@ -125,3 +125,14 @@ WB.fr("2026-11-23", [
 WB.verbs({
   acheter: { en: "to buy", forms: ["achète", "achètes", "achète", "achetons", "achetez", "achètent"], end: "un tee-shirt", note: "Acheter adds a grave accent in the je, tu, il and ils forms: j'achète, but nous achetons." }
 });
+WB.fr("2026-11-30", [
+  ["sortir avec mes copains", "to go out with my friends", "", "Going out", "p"], ["tu viens aussi ?", "are you coming too?", "", "Going out", "p"],
+  ["où vas-tu ?", "where are you going?", "", "Going out", "p"],
+  ["je suis sorti", "I went out (boy)", "", "Going out", "p"], ["je suis resté à la maison", "I stayed at home", "", "Going out", "p"],
+  ["je suis rentré", "I went home (boy)", "", "Going out", "p"], ["nous sommes partis", "we left", "", "Going out", "p"],
+  ["la patinoire", "ice rink", "f", "Going out", "n"], ["le parc d'attractions", "theme park", "m", "Going out", "n"],
+  ["rester", "to stay", "", "Going out", "v"], ["partir", "to leave", "", "Going out", "v"], ["arriver", "to arrive", "", "Going out", "v"]
+]);
+WB.verbs({
+  venir: { en: "to come", forms: ["viens", "viens", "vient", "venons", "venez", "viennent"], end: "au cinéma", note: "Venir is irregular: je viens, tu viens, il vient, nous venons, vous venez, ils viennent. It takes être in the perfect tense: je suis venu(e)." }
+});

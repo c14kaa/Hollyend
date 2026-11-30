@@ -183,6 +183,18 @@ WB.add("challenge_millie", "2026-11-23", [
   ["Mediterranean", "the sea between southern Europe and North Africa", "Med · i · ter · ran · e · an", "one d, one t, double r", "MEDI + TERRA (land) + NEAN: the sea in the middle of the land.", "We swam in the warm ___ Sea.", "Olives grow well in a ___ climate."],
   ["pharaoh", "a king of ancient Egypt", "pha · raoh", "'ph' for f, and 'aoh' at the end", "PHARAOH: Pharaohs Have A Royal And Old History.", "The ___ was buried in a pyramid.", "Tutankhamun was a young ___."]
 ]);
+WB.add("challenge_millie", "2026-11-30", [
+  ["parallel", "side by side and always the same distance apart", "par · al · lel", "double l in the middle, single l at the end", "The two l's in the middle are PARALLEL lines standing side by side.", "Railway tracks are ___ lines.", "We drew ___ lines with a ruler."],
+  ["embarrass", "to make someone feel awkward or ashamed", "em · bar · rass", "double r AND double s", "You go Really Red and Smile Shyly: two r's, two s's.", "Please don't ___ me in front of my friends!", "Dad likes to ___ us with his dancing."],
+  ["privilege", "a special right or advantage", "priv · i · lege", "no d before the g, and 'i' twice", "It's a PRIVILEGE to have a VILE LEG? No d in it!", "It is a ___ to be class captain.", "Visiting the space centre was a real ___."],
+  ["guarantee", "a promise that something will happen", "guar · an · tee", "silent u after the g, and double e at the end", "GUARd AN TEE: the guard guarantees your golf tee.", "I ___ you will love this book.", "The watch comes with a two-year ___."],
+  ["silhouette", "a dark shape seen against a light background", "sil · hou · ette", "silent h, then 'ou', then -ette", "SIL + HOU + ETTE: the h hides in the shadow, just like a silhouette.", "We saw the ___ of a camel against the sunset.", "Her ___ appeared at the window."],
+  ["colleague", "someone you work with", "col · league", "double l, and 'league' at the end", "COL + LEAGUE: colleagues play in the same LEAGUE.", "Mum had lunch with a ___ from work.", "The teacher asked a ___ to help with the trip."],
+  ["manoeuvre", "a careful movement, or to move something skilfully", "ma · noeu · vre", "'oeu' in the middle, and -vre at the end", "MAN + OEU + VRE: Oh, Every Unicorn moves carefully.", "The pilot made a tricky ___ to land the plane.", "It's hard to ___ a trolley round the corner."],
+  ["questionnaire", "a set of questions to collect information", "ques · tion · naire", "double n, then -aire", "QUESTION + NAIRE: a question-NAIRE has lots of questions in a pair of n's.", "Please fill in the ___ about school lunches.", "We made a ___ to find out everyone's favourite planet."],
+  ["millennium", "a period of a thousand years", "mil · len · ni · um", "double l AND double n", "MILLE (thousand) + ENNIUM: two l's and two n's for a big number.", "The year 2000 began a new ___.", "That ancient tree has stood for almost a ___."],
+  ["hierarchy", "a system where people or things are ranked one above another", "hi · er · ar · chy", "'ie', then 'ar', then -chy", "HIER + ARCHY: the ARCH is at the top of the hierarchy.", "The king was at the top of the ___.", "In a wolf pack there is a strict ___."]
+]);
 
 /* Kristan's challenge words: extremely hard spellings that adults often get wrong. British spelling.
    Each entry: [word, meaning, chunks, tricky bit, memory hook, sentence 1, sentence 2]. */
@@ -336,6 +348,18 @@ WB.add("challenge_kristan", "2026-11-23", [
   ["pronunciation", "the way a word is said", "pro · nun · ci · a · tion", "'nun' not 'noun' (even though it's from pronounce)", "PRO + NUN + CIATION: a NUN tells you the pronunciation.", "French ___ takes a lot of practice.", "Tap Hear it to check the ___."],
   ["conscious", "awake and aware", "con · scious", "'sc' then 'ious'", "CON + SCI + OUS: you need SCIence to stay conscious.", "The player was ___ when he left the pitch.", "I'm ___ that I need to revise more."],
   ["recommend", "to suggest something as good", "rec · om · mend", "one c, double m", "RE + COMMEND: one c, two m's.", "I ___ the new FIFA tactics guide.", "Would you ___ this book to a friend?"]
+]);
+WB.add("challenge_kristan", "2026-11-30", [
+  ["supersede", "to take the place of something older", "su · per · sede", "ends -sede (the only English word that does), not -cede", "SUPER + SEDE: Super Seats: the new one SITS in the old one's place.", "The new kit will ___ last season's design.", "Will electric cars ___ petrol cars?"],
+  ["idiosyncrasy", "an odd habit or way of behaving that belongs to one person", "id · i · o · syn · cra · sy", "'syn' with a y, and -crasy (not -cracy)", "IDIO + SYN + CRASY: your own (idio) quirky craziness ends -sy.", "His pre-match ___ is tapping the post three times.", "Every manager has some ___ on the touchline."],
+  ["acquiesce", "to accept something quietly without arguing", "ac · qui · esce", "'cq' together, and -esce at the end", "AC + QUI + ESCE: QUIetly accept: a c before the q.", "The coach would not ___ to the referee's decision.", "In the end, I had to ___ and do my homework first."],
+  ["bureaucracy", "a system with lots of official rules and forms", "bu · reau · cra · cy", "'reau' in the middle, and -cracy at the end", "BUREAU + CRACY: a French desk (bureau) full of rules.", "Transfers can be slowed down by ___.", "There's so much ___ to get a new passport."],
+  ["connoisseur", "an expert who knows a lot about something, especially good taste", "con · nois · seur", "double n, double s, and -eur", "CONNOISSEUR: two n's, two s's: an expert counts in pairs.", "Dad thinks he's a ___ of Arsenal history.", "A tea ___ can taste the difference at once."],
+  ["entrepreneur", "someone who starts their own business", "en · tre · pre · neur", "'tre' then 'pre', ending -eur", "ENTRE + PRENEUR: ENTER the business and PRE-plan your profits.", "The young ___ started a football-boot cleaning service.", "She became a successful ___ at nineteen."],
+  ["harass", "to keep annoying or pressuring someone", "har · ass", "one r, double s", "HAR-ASS: one r, two s's.", "The full-back tried to ___ the winger all game.", "Don't ___ your sister for the remote."],
+  ["memento", "an object you keep to remember a person or event", "me · men · to", "'mem' at the start (not 'mom')", "MEMento helps your MEMory.", "I kept the match ticket as a ___.", "A signed shirt is a great ___ of the final."],
+  ["minuscule", "extremely small", "min · us · cule", "'minus' at the start, not 'mini'", "MINUS + CULE: smaller than small, like a minus.", "The chance of a comeback was ___.", "There was a ___ scratch on the screen."],
+  ["dilemma", "a difficult choice between two options", "di · lem · ma", "single l, double m", "DILEMMA: Emma has a dilemma: double m like Emma.", "Playing FIFA or revising: that's the ___.", "The manager faced a ___ over who to drop."]
 ]);
 
 /* Kristan's English words: ambitious vocabulary to USE in writing and speaking (Year 8). British spelling.
@@ -503,6 +527,18 @@ WB.add("english", "2026-11-23", [
   ["moreover", "Argument", "also, and more importantly; used to add a stronger point", "more · o · ver", "one word: more + over", "MORE + OVER: piling MORE on top, OVER the last point.", "The pictures are bright. ___, the rhymes make it easy to remember.", "The book is funny; ___, it teaches children about friendship."],
   ["admittedly", "Argument", "it must be accepted that; used before a point against your view", "ad · mit · ted · ly", "double t before -edly", "ADMIT + TED + LY: I ADMIT it, Ted.", "___, the ending is quite sudden, but the story is still brilliant.", "___, the book is very short; however, every page counts."]
 ]);
+WB.add("english", "2026-11-30", [
+  ["ambiguous", "Analysing texts", "having more than one possible meaning", "am · big · u · ous", "'gu' then -ous", "AMBIGUOUS: AMBI means both ways, so it can mean two things.", "The ending is ___, so readers decide for themselves what happened.", "The title is deliberately ___: is the 'monster' the creature or the boy?"],
+  ["protagonist", "Analysing texts", "the main character in a story", "pro · tag · o · nist", "'tag' in the middle", "PROTAGONIST: the PRO who TAGs along on every page.", "The ___ of the picture book is a shy little bear.", "Young readers need a ___ they can relate to."],
+  ["foreshadowing", "Analysing texts", "hints early in a story about what will happen later", "fore · shad · ow · ing", "'fore' (before), not 'four'", "FORE + SHADOW: a shadow cast before the event arrives.", "The dark clouds on page one are ___ of the storm to come.", "The writer uses ___ when the cat stares at the empty box."],
+  ["juxtaposition", "Analysing texts", "placing two contrasting things side by side for effect", "jux · ta · po · si · tion", "'x' then 'ta', then 'position'", "JUXTA + POSITION: two things in POSITION next to each other.", "The ___ of the bright playground and the gloomy forest creates tension.", "The illustrator uses ___ to show the tiny mouse next to the huge elephant."],
+  ["vivid", "Description", "very bright, clear and detailed", "viv · id", "two i's, two v's", "VIVID: V-I-V-I-D looks as bright as it sounds.", "The ___ illustrations grabbed the Year 2 pupils' attention.", "Use ___ adjectives so the reader can picture the scene."],
+  ["lyrical", "Description", "expressing feelings in a beautiful, song-like way", "lyr · i · cal", "y after the l", "LYRICAL: like the LYRICS of a song.", "The ballad's ___ language makes it easy to sing.", "Her ___ description of the sea sounds almost like poetry."],
+  ["resilient", "Character", "able to recover quickly from difficulties", "re · sil · i · ent", "'sil' then 'ient'", "RE + SILIENT: you bounce back silently and carry on.", "The ___ hero never gives up, even when she falls.", "Like a striker after a miss, a ___ character tries again."],
+  ["naive", "Character", "lacking experience, so too trusting", "na · ive", "'ai' with the i said separately", "NAIVE: NA-EVE: the new kid on the first Eve of school.", "The ___ rabbit believes everything the fox tells him.", "It was ___ to think the test would be easy without revising."],
+  ["nevertheless", "Argument", "in spite of that; even so", "nev · er · the · less", "one word: never + the + less", "NEVER + THE + LESS: not one bit less true.", "The book is short; ___, it has a powerful message.", "The pictures are simple. ___, the children loved them."],
+  ["undeniably", "Argument", "in a way that cannot be argued with", "un · de · ni · a · bly", "'deni' then -ably", "UN + DENY + ABLY: you can't deny it.", "The rhyming text is ___ fun to read aloud.", "This is ___ the most popular book in the Year 2 library."]
+]);
 
 /* Kristan's French bank (KS3). Each entry: [French (with le/la/l'/les for nouns), English, gender m/f/pl or "" , topic, kind n/v/a/p].
    Kinds: n = noun, v = verb (infinitive), a = adjective, p = phrase. */
@@ -631,6 +667,17 @@ WB.fr("2026-11-23", [
 WB.verbs({
   acheter: { en: "to buy", forms: ["achète", "achètes", "achète", "achetons", "achetez", "achètent"], end: "un tee-shirt", note: "Acheter adds a grave accent in the je, tu, il and ils forms: j'achète, but nous achetons." }
 });
+WB.fr("2026-11-30", [
+  ["sortir avec mes copains", "to go out with my friends", "", "Going out", "p"], ["tu viens aussi ?", "are you coming too?", "", "Going out", "p"],
+  ["où vas-tu ?", "where are you going?", "", "Going out", "p"],
+  ["je suis sorti", "I went out (boy)", "", "Going out", "p"], ["je suis resté à la maison", "I stayed at home", "", "Going out", "p"],
+  ["je suis rentré", "I went home (boy)", "", "Going out", "p"], ["nous sommes partis", "we left", "", "Going out", "p"],
+  ["la patinoire", "ice rink", "f", "Going out", "n"], ["le parc d'attractions", "theme park", "m", "Going out", "n"],
+  ["rester", "to stay", "", "Going out", "v"], ["partir", "to leave", "", "Going out", "v"], ["arriver", "to arrive", "", "Going out", "v"]
+]);
+WB.verbs({
+  venir: { en: "to come", forms: ["viens", "viens", "vient", "venons", "venez", "viennent"], end: "au cinéma", note: "Venir is irregular: je viens, tu viens, il vient, nous venons, vous venez, ils viennent. It takes être in the perfect tense: je suis venu(e)." }
+});
 
 /* "Sounds like" guides for Kristan's French, written for an English speaker.
    How to read them: syllables are split with hyphens; (n) = say the vowel through your nose and don't say the n;
@@ -731,6 +778,15 @@ WB.sounds({
 });
 WB.verbExtra({
   acheter: { sounds: ["zha-shet", "tew a-shet", "eel a-shet", "noo-za-shuh-to(n)", "voo-za-shuh-tay", "eel-za-shet"], enB: "buy", en3: "buys", endEn: "a T-shirt", endSounds: "a(n) tee-shurt" }
+});
+WB.sounds({
+  "sortir avec mes copains": "sor-teer a-vek may ko-pa(n)", "tu viens aussi ?": "tew vya(n) oh-see", "où vas-tu ?": "oo va-tew",
+  "je suis sorti": "zhuh swee sor-tee", "je suis resté à la maison": "zhuh swee res-tay a la meh-zo(n)", "je suis rentré": "zhuh swee ro(n)-tray",
+  "nous sommes partis": "noo som par-tee", "la patinoire": "la pa-tee-nwar", "le parc d'attractions": "luh park da-trak-syo(n)",
+  "rester": "res-tay", "partir": "par-teer", "arriver": "a-ree-vay"
+});
+WB.verbExtra({
+  venir: { sounds: ["zhuh vya(n)", "tew vya(n)", "eel vya(n)", "noo vuh-no(n)", "voo vuh-nay", "eel vyen"], enB: "come", en3: "comes", endEn: "to the cinema", endSounds: "oh see-nay-ma" }
 });
 
 
