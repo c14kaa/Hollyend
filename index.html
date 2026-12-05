@@ -1400,7 +1400,7 @@ body.home .hbar-in { max-width: 1680px; padding-left: max(16px, env(safe-area-in
   }
   /* ---------- School reports: progress across every report, plus the latest in detail ---------- */
   var GRADE = { "1+": 5, "1": 4, "2": 3, "3": 2, "4": 1 };
-  var GRADE_WORD = { 5: "Significantly exceeding", 4: "Above expectations", 3: "Meeting expectations", 2: "Working towards", 1: "Needs support" };
+  var GRADE_WORD = { 5: "Significantly exceeding", 4: "Above (Exceeding) expectations", 3: "Meeting expectations", 2: "Working towards", 1: "Needs support" };
   var GRADE_SHORT = { 5: "1+", 4: "1", 3: "2", 2: "3", 1: "4" };
   var ATT = { "Outstanding": 4, "Good": 3, "Satisfactory": 2, "Requires significant improvement": 1 };
   var REPORT_PRACTICE = {
@@ -1409,12 +1409,18 @@ body.home .hbar-in { max-width: 1680px; padding-left: max(16px, env(safe-area-in
   };
   function reportsFor(c) { return (state.reports || []).filter(function (r) { return r.child === c; }).sort(function (a, b) { return String(a.issued).localeCompare(String(b.issued)); }); }
   function shortTerm(r) { return (r.termLabel === "End of year" ? "EOY" : r.termLabel.replace("Term ", "T")) + " · " + r.yearLabel.replace("Year ", "Y"); }
-  function gradeOf(r, subj) { var s = (r.subjects || []).filter(function (x) { return x.name === subj; })[0]; return s ? GRADE[s.grade] : null; }
-  function pill(v) { return v ? '<span class="gp g' + v + '" title="' + GRADE_WORD[v] + '">' + GRADE_SHORT[v] + '</span>' : '<span class="gp g0">–</span>'; }
+  /* From Year 8 the school grades 9–1 (9 top); each subject stores its band (1–5) so old and new reports chart on one scale:
+     8–9 Significantly exceeding, 6–7 Exceeding (= old "Above"), 4–5 Meeting, 2–3 Working towards, 1/U Below. */
+  function lv(s) { return s ? (s.band || GRADE[s.grade] || null) : null; }
+  function subOf(r, subj) { return (r.subjects || []).filter(function (x) { return x.name === subj; })[0] || null; }
+  function gradeOf(r, subj) { return lv(subOf(r, subj)); }
+  function gtxt(s) { return s ? (s.band ? String(s.grade) : GRADE_SHORT[lv(s)]) : ""; }
+  function pill(v, txt) { return v ? '<span class="gp g' + v + '" title="' + GRADE_WORD[v] + '">' + esc(txt || GRADE_SHORT[v]) + '</span>' : '<span class="gp g0">–</span>'; }
+  function dgr(s, v) { return s && s.band ? s.grade : GRADE_SHORT[v]; }
   function reportTrends(list) {
     var first = list[0], last = list[list.length - 1], prev = list[list.length - 2], up = [], down = [], same = [], dip = [];
     (last.subjects || []).forEach(function (s) {
-      var a = gradeOf(first, s.name), b = GRADE[s.grade], p = prev ? gradeOf(prev, s.name) : null;
+      var a = gradeOf(first, s.name), b = lv(s), p = prev ? gradeOf(prev, s.name) : null;
       if (a == null || list.length < 2) return;
       (b > a ? up : b < a ? down : same).push({ name: s.name, from: a, to: b });
       if (p != null && b < p) dip.push({ name: s.name, from: p, to: b });
@@ -1425,7 +1431,7 @@ body.home .hbar-in { max-width: 1680px; padding-left: max(16px, env(safe-area-in
     var W = 520, H = 190, pad = 34, bw = Math.min(70, (W - pad * 2) / list.length - 24), max = Math.max.apply(null, list.map(function (r) { return (r.subjects || []).length; }));
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="rp-bars" role="img" aria-label="Grades in each report">';
     list.forEach(function (r, i) {
-      var x = pad + i * ((W - pad * 2) / list.length) + 12, y = H - 30, counts = [5, 4, 3, 2, 1].map(function (v) { return (r.subjects || []).filter(function (s) { return GRADE[s.grade] === v; }).length; });
+      var x = pad + i * ((W - pad * 2) / list.length) + 12, y = H - 30, counts = [5, 4, 3, 2, 1].map(function (v) { return (r.subjects || []).filter(function (s) { return lv(s) === v; }).length; });
       [1, 2, 3, 4, 5].forEach(function (v) { var n = counts[5 - v]; if (!n) return; var h = n / max * (H - 60); y -= h; svg += '<rect x="' + x + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" class="gb' + v + '" rx="3"><title>' + n + ' × ' + GRADE_WORD[v] + '</title></rect>' + (h > 14 ? '<text x="' + (x + bw / 2) + '" y="' + (y + h / 2 + 4).toFixed(1) + '" text-anchor="middle" class="gbt">' + n + '</text>' : ''); });
       svg += '<text x="' + (x + bw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" class="gbl">' + esc(shortTerm(r)) + '</text>';
     });
@@ -1442,10 +1448,10 @@ body.home .hbar-in { max-width: 1680px; padding-left: max(16px, env(safe-area-in
     var c = state.child, list = reportsFor(c), parent = isParentNow(), isM = c === "millie";
     if (!list.length) { app.innerHTML = '<section class="card"><h2 class="hw-h">School reports</h2><p class="small">No reports yet. They’re added after each school report comes out.</p></section>'; return; }
     var last = list[list.length - 1], T = reportTrends(list), fb = last.feedback || {};
-    var above = (last.subjects || []).filter(function (s) { return GRADE[s.grade] >= 4; }).length, outst = (last.subjects || []).filter(function (s) { return s.attitude === "Outstanding"; }).length;
+    var above = (last.subjects || []).filter(function (s) { return lv(s) >= 4; }).length, outst = (last.subjects || []).filter(function (s) { return s.attitude === "Outstanding"; }).length;
     var h = '<section class="card rp-hero"><span class="small">' + esc(name()) + '’s school reports</span><h2 class="hw-h">' + esc(last.yearLabel + ' · ' + last.termLabel) + '</h2>' +
       '<div class="rp-stats"><div><b>' + above + '<small>/' + (last.subjects || []).length + '</small></b><span>Above expectations or higher</span></div><div><b>' + T.up.length + '</b><span>subjects gone up since ' + esc(shortTerm(list[0])) + '</span></div><div><b>' + outst + '</b><span>Outstanding attitude</span></div>' +
-      (last.housePoints != null ? '<div><b>' + last.housePoints + '</b><span>house points</span></div>' : last.attendance != null ? '<div><b>' + last.attendance + '%</b><span>attendance</span></div>' : '') + '</div>' +
+      (last.external && last.external.merits != null ? '<div><b>' + last.external.merits + '</b><span>merits</span></div>' : last.housePoints != null ? '<div><b>' + last.housePoints + '</b><span>house points</span></div>' : last.attendance != null ? '<div><b>' + last.attendance + '%</b><span>attendance</span></div>' : '') + '</div>' +
       (isM ? say("ooh", (fb.kid && fb.kid[0]) || "Look how much you've grown!", "happy") : (fb.kid && fb.kid[0] ? '<p class="rp-head">' + esc(fb.kid[0]) + '</p>' : '')) + '</section>';
     h += '<div class="cols"><div class="col">';
     h += '<section class="card sect"><h2>Highlights</h2><ul class="rp-list">' + (fb.kid || []).slice(isM ? 1 : 1).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></section>';
@@ -1456,26 +1462,29 @@ body.home .hbar-in { max-width: 1680px; padding-left: max(16px, env(safe-area-in
     h += glCard(last.external, isM);
     if (last.tutorComment) h += '<section class="card sect"><h2>From ' + esc(last.tutor || "your tutor") + '</h2><blockquote class="rp-quote">' + esc(last.tutorComment) + '</blockquote></section>';
     h += '</div><div class="col">';
-    var subjects = (last.subjects || []).slice().sort(function (a, b) { return GRADE[b.grade] - GRADE[a.grade]; });
-    h += '<section class="card sect"><h2>Subject by subject</h2><p class="small" style="margin:0">Every report, left to right. Higher is better: 1+ is the top grade, then 1 (Above), 2 (Meeting), 3 (Working towards).</p><table class="rp-grid"><thead><tr><th>Subject</th>' + list.map(function (r) { return '<th>' + esc(shortTerm(r)) + '</th>'; }).join("") + '<th></th></tr></thead><tbody>' +
+    var hasTgt = (last.subjects || []).some(function (x) { return x.targetGrade; });
+    var subjects = (last.subjects || []).slice().sort(function (a, b) { return lv(b) - lv(a); });
+    h += '<section class="card sect"><h2>Subject by subject</h2><p class="small" style="margin:0">Every report, left to right. ' + (hasTgt ? 'From Year 8 grades go 9 to 1 (9 is the top). Year 7 used 1+, 1, 2, 3. The colours line up across both: purple is Significantly exceeding (8–9 or 1+), green is Above/Exceeding (6–7 or 1), blue is Meeting (4–5 or 2).' : 'Higher is better: 1+ is the top grade, then 1 (Above), 2 (Meeting), 3 (Working towards).') + '</p><table class="rp-grid"><thead><tr><th>Subject</th>' + list.map(function (r) { return '<th>' + esc(shortTerm(r)) + '</th>'; }).join("") + (hasTgt ? '<th>Target</th>' : '') + '<th></th></tr></thead><tbody>' +
       subjects.map(function (s) {
-        var vals = list.map(function (r) { return gradeOf(r, s.name); }), firstV = vals.filter(function (v) { return v != null; })[0], lastV = GRADE[s.grade];
+        var subs = list.map(function (r) { return subOf(r, s.name); }), vals = subs.map(lv), firstV = vals.filter(function (v) { return v != null; })[0], lastV = lv(s);
         var tr = firstV == null || list.length < 2 ? '' : lastV > firstV ? '<span class="tr up">▲ up</span>' : lastV < firstV ? '<span class="tr down">▼ down</span>' : '<span class="tr same">● steady</span>';
-        return '<tr><td>' + esc(s.name) + '</td>' + vals.map(function (v) { return '<td>' + pill(v) + '</td>'; }).join("") + '<td>' + tr + '</td></tr>';
+        return '<tr><td>' + esc(s.name) + '</td>' + subs.map(function (x) { return '<td>' + pill(lv(x), gtxt(x)) + '</td>'; }).join("") + (hasTgt ? '<td>' + (s.targetGrade ? '<span class="gp g0" title="Target grade">' + esc(s.targetGrade) + '</span>' : '') + '</td>' : '') + '<td>' + tr + '</td></tr>';
       }).join("") + '</tbody></table></section>';
-    var dips = T.dip.length ? '<p class="small" style="margin:6px 0 0"><b>Small dips since last time:</b> ' + T.dip.map(function (d) { return esc(d.name) + ' (' + GRADE_SHORT[d.from] + ' → ' + GRADE_SHORT[d.to] + ')'; }).join(", ") + '.</p>' : '';
-    if (T.up.length || T.down.length) h += '<section class="card sect"><h2>Going up</h2><div class="rp-chips">' + T.up.map(function (u) { return '<span class="chip paid">' + esc(u.name) + ' ' + GRADE_SHORT[u.from] + ' → ' + GRADE_SHORT[u.to] + '</span>'; }).join("") + '</div>' +
+    var prev2 = list[list.length - 2], first2 = list[0];
+    var dips = T.dip.length ? '<p class="small" style="margin:6px 0 0"><b>Small dips since last time:</b> ' + T.dip.map(function (d) { return esc(d.name) + ' (' + dgr(subOf(prev2, d.name), d.from) + ' → ' + dgr(subOf(last, d.name), d.to) + ')'; }).join(", ") + '.</p>' : '';
+    if (T.up.length || T.down.length) h += '<section class="card sect"><h2>Going up</h2><div class="rp-chips">' + T.up.map(function (u) { return '<span class="chip paid">' + esc(u.name) + ' ' + dgr(subOf(first2, u.name), u.from) + ' → ' + dgr(subOf(last, u.name), u.to) + '</span>'; }).join("") + '</div>' +
       (T.down.filter(function (d) { return !T.dip.some(function (x) { return x.name === d.name; }); }).length ? '<p class="small" style="margin:6px 0 0"><b>Lower than the first report:</b> ' + T.down.filter(function (d) { return !T.dip.some(function (x) { return x.name === d.name; }); }).map(function (d) { return esc(d.name); }).join(", ") + '.</p>' : '') + dips + '</section>';
     var withNotes = subjects.filter(function (s) { return s.comment || s.target; });
     if (withNotes.length) h += '<section class="card sect"><h2>What your teachers said</h2>' + withNotes.map(function (s) {
-      return '<details class="rp-sub"><summary>' + pill(GRADE[s.grade]) + ' <b>' + esc(s.name) + '</b> <span class="small">' + esc(GRADE_WORD[GRADE[s.grade]]) + ' · ' + esc(s.attitude || "") + '</span></summary>' + (s.comment ? '<p>' + esc(s.comment) + '</p>' : '') + (s.target ? '<p class="rp-target"><b>Target:</b> ' + esc(s.target) + '</p>' : '') + '</details>'; }).join("") + '</section>';
+      return '<details class="rp-sub"><summary>' + pill(lv(s), gtxt(s)) + ' <b>' + esc(s.name) + '</b> <span class="small">' + esc(GRADE_WORD[lv(s)]) + ' · ' + esc(s.attitude || "") + '</span></summary>' + (s.comment ? '<p>' + esc(s.comment) + '</p>' : '') + (s.target ? '<p class="rp-target"><b>Target:</b> ' + esc(s.target) + '</p>' : '') + '</details>'; }).join("") + '</section>';
     h += '</div></div>';
     if (parent) {
+      var rv = function (r, k) { return r[k] != null ? r[k] : r.external && r.external[k] != null ? r.external[k] : null; };
       h += '<section class="card"><div class="parentbox"><h3>For Mum and Dad</h3><ul class="rp-list">' + (fb.parent || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
         '<table class="rp-grid att"><thead><tr><th></th>' + list.map(function (r) { return '<th>' + esc(shortTerm(r)) + '</th>'; }).join("") + '</tr></thead><tbody>' +
-        [["Attendance", "attendance", "%"], ["Absences", "absences", ""], ["Lates", "lates", ""], ["House points", "housePoints", ""], ["Referrals", "referrals", ""]].filter(function (row) { return list.some(function (r) { return r[row[1]] != null; }); }).map(function (row) {
-          return '<tr><td>' + row[0] + '</td>' + list.map(function (r) { return '<td>' + (r[row[1]] != null ? r[row[1]] + row[2] : '–') + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table>' +
-        '<p class="small">Only parents see this box. The next report is likely to arrive in late November (Term 1); the school run will add it.</p></div></section>';
+        [["Attendance", "attendance", "%"], ["Absences", "absences", ""], ["Lates", "lates", ""], ["House points", "housePoints", ""], ["Merits", "merits", ""], ["Demerits", "demerits", ""], ["Detentions", "detentions", ""], ["Referrals", "referrals", ""]].filter(function (row) { return list.some(function (r) { return rv(r, row[1]) != null; }); }).map(function (row) {
+          return '<tr><td>' + row[0] + '</td>' + list.map(function (r) { var v = rv(r, row[1]); return '<td>' + (v != null ? v + row[2] : '–') + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table>' +
+        '<p class="small">Only parents see this box. New reports are added when they arrive (send them over, or the school run picks them up).</p></div></section>';
     }
     h += '<section class="card sect"><details><summary><h2>Earlier reports</h2></summary>' + list.slice(0, -1).reverse().map(function (r) {
       return '<div class="rp-old"><b>' + esc(r.yearLabel + ' · ' + r.termLabel) + '</b>' + ((r.feedback && r.feedback.kid) ? '<ul class="rp-list">' + r.feedback.kid.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '') + '</div>'; }).join("") + '</details></section>';
